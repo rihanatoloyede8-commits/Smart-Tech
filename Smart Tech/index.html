@@ -1,0 +1,2840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltGrid | Smart Tech. Zero Guesswork.</title>
+  <meta name="description" content="VoltGrid — Verified smartphones, laptops, audio, wearables, and accessories with transparent specs, honest grading, and fast delivery." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       FILE 1: css/variables.css
+       Design Tokens, Color Palette, Typography & Spacing Scale
+       Update brand colors, radii, or shadows here for global theme changes.
+       ========================================================================== */
+    :root {
+      /* Surface & Background Colors */
+      --bg-primary: #F8FAFC;       /* Crisp Off-White */
+      --bg-dark: #0F172A;          /* Deep Slate Navy (Hero, Navbar, Footer) */
+      --bg-dark-elevated: #1E293B; /* Dark Slate Card/Hover Accent */
+      --bg-card: #FFFFFF;          /* Pure Card Surface */
+      --bg-subtle: #F1F5F9;        /* Light Surface Tint */
+
+      /* Brand & Action Colors */
+      --brand-primary: #2563EB;    /* Electric Cobalt Blue */
+      --brand-hover: #1D4ED8;      /* Deep Cobalt Hover */
+      --brand-soft: #EFF6FF;       /* Soft Blue Tint */
+      --accent-emerald: #10B981;   /* Signal Emerald (Stock & Verified Badges) */
+      --accent-emerald-soft: #ECFDF5;
+      --accent-amber: #F59E0B;     /* Certified Pre-Owned / Highlight Accent */
+      --accent-amber-soft: #FFFBEB;
+      --whatsapp-green: #16A34A;
+      --whatsapp-hover: #15803D;
+
+      /* Typography & Borders */
+      --text-primary: #1E293B;     /* Charcoal */
+      --text-muted: #64748B;       /* Muted Slate */
+      --text-on-dark: #F8FAFC;     /* Crisp Light Text */
+      --text-on-dark-muted: #94A3B8;
+      --border-light: #E2E8F0;     /* Subtle Divider */
+      --border-dark: #334155;
+
+      /* Typography Scale */
+      --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Radii & Shadows */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-pill: 9999px;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.14);
+
+      /* Layout Container */
+      --container-max: 1240px;
+      --transition-fast: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ==========================================================================
+       FILE 2: css/style.css
+       Base Reset, Layout Utilities, Header/Footer, Cards & Page Components
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: var(--font-heading);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+
+    /* Multi-Page View Switching Architecture */
+    .page-view {
+      display: none;
+      animation: fadeSlideIn 0.26s ease-out;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Reusable Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.35rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+      min-height: 44px;
+    }
+
+    .btn-primary {
+      background-color: var(--brand-primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary-dark {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-secondary-dark:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-light);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      background-color: var(--brand-soft);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp-green);
+      color: #FFFFFF;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 0.55rem 0.95rem;
+      font-size: 0.85rem;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Top Announcement Bar */
+    .announcement-bar {
+      background-color: #090E1A;
+      color: var(--text-on-dark-muted);
+      font-size: 0.8rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .announcement-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .announcement-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #E2E8F0;
+      font-weight: 500;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Sticky Main Navigation Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-dark);
+      color: var(--text-on-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 1rem;
+    }
+
+    /* Custom VoltGrid Brand Logo */
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-wordmark span {
+      color: #60A5FA;
+    }
+
+    .brand-logo--dark .brand-wordmark {
+      color: var(--text-primary);
+    }
+
+    .brand-logo--dark .brand-wordmark span {
+      color: var(--brand-primary);
+    }
+
+    /* Desktop Nav Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: #CBD5E1;
+      transition: all var(--transition-fast);
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .nav-link:hover {
+      color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.07);
+    }
+
+    .nav-link.active {
+      color: #FFFFFF;
+      background-color: var(--brand-primary);
+      font-weight: 600;
+    }
+
+    /* Header Actions (Search & Cart) */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .header-search-btn, .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 0.5rem 0.85rem;
+      min-height: 42px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all var(--transition-fast);
+    }
+
+    .header-search-btn:hover, .cart-btn:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .cart-count {
+      background-color: var(--accent-emerald);
+      color: #06281E;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 0.12rem 0.48rem;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Pure CSS/HTML Mobile Menu Toggle */
+    .mobile-menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background-color: #0B1222;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1rem 1.25rem 1.5rem;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .mobile-nav-list .nav-link {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+    }
+
+    /* Quick Search Bar Drawer */
+    .search-bar-overlay {
+      display: none;
+      background-color: var(--bg-dark-elevated);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 0.85rem 0;
+    }
+
+    .search-bar-overlay.open {
+      display: block;
+    }
+
+    .search-form-inline {
+      display: flex;
+      gap: 0.65rem;
+      max-width: 720px;
+      margin-inline: auto;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 0.68rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-dark);
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--brand-primary);
+    }
+
+    /* ==========================================================================
+       HOMEPAGE (index.html) SECTIONS
+       ========================================================================== */
+    .hero-section {
+      background: radial-gradient(circle at 82% 20%, rgba(37, 99, 235, 0.24), transparent 46%),
+                  radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.12), transparent 40%),
+                  var(--bg-dark);
+      color: var(--text-on-dark);
+      padding: 4.5rem 0 4rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background-color: rgba(37, 99, 235, 0.18);
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      color: #93C5FD;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4.4vw, 3.45rem);
+      font-weight: 800;
+      margin-bottom: 1.1rem;
+      color: #FFFFFF;
+    }
+
+    .hero-title .highlight {
+      background: linear-gradient(120deg, #60A5FA 0%, #34D399 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: #CBD5E1;
+      max-width: 560px;
+      margin-bottom: 2rem;
+      line-height: 1.65;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .metric-val {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--text-on-dark-muted);
+    }
+
+    /* Hero Spotlight Showcase Card */
+    .hero-showcase {
+      background: linear-gradient(160deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .showcase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .showcase-visual {
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.22), rgba(15, 23, 42, 0.4));
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 230px;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .showcase-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0 1.25rem;
+    }
+
+    .dark-spec-pill {
+      font-size: 0.78rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.07);
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      padding: 1.35rem 0;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .trust-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background-color: var(--brand-soft);
+      color: var(--brand-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trust-icon.emerald {
+      background-color: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+    }
+
+    .trust-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .trust-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Headers */
+    .section {
+      padding: 4rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 600px;
+      margin-top: 0.35rem;
+    }
+
+    /* Category Strip */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+
+    .category-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .category-card:hover {
+      border-color: var(--brand-primary);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .category-icon-wrap {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 0.85rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      color: var(--brand-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+    }
+
+    .category-card:hover .category-icon-wrap {
+      background-color: var(--brand-primary);
+      color: #FFFFFF;
+    }
+
+    .category-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .category-count {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       PRODUCT GRID & PRODUCT CARDS (Shared across Home & Shop)
+       ========================================================================== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .product-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all var(--transition-fast);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .product-card:hover {
+      border-color: #CBD5E1;
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Consistent Image Container with object-fit: contain behavior */
+    .product-media {
+      position: relative;
+      background-color: var(--bg-subtle);
+      height: 210px;
+      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border-light);
+      cursor: pointer;
+    }
+
+    .product-media svg,
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      max-height: 155px;
+      object-fit: contain;
+      transition: transform 0.25s ease;
+    }
+
+    .product-card:hover .product-media svg,
+    .product-card:hover .product-media img {
+      transform: scale(1.04);
+    }
+
+    /* Condition Badges */
+    .badge-condition {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.26rem 0.65rem;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.01em;
+    }
+
+    .badge-new {
+      background-color: var(--accent-emerald-soft);
+      color: #065F46;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-used {
+      background-color: var(--accent-amber-soft);
+      color: #92400E;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-warranty {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+      border-radius: var(--radius-sm);
+      background-color: rgba(15, 23, 42, 0.82);
+      color: #F8FAFC;
+    }
+
+    .product-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand-primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .product-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+    }
+
+    .product-title:hover {
+      color: var(--brand-primary);
+    }
+
+    .product-specs-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-bottom: 1rem;
+    }
+
+    .spec-tag {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background-color: var(--bg-subtle);
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+    }
+
+    .product-meta-row {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .product-price {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .stock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #059669;
+    }
+
+    .stock-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-emerald);
+    }
+
+    .product-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 0.55rem;
+    }
+
+    /* ==========================================================================
+       SHOP PAGE (shop.html) LAYOUT & FILTER SIDEBAR
+       ========================================================================== */
+    .page-banner {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 2.75rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      color: var(--text-on-dark-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .breadcrumb button {
+      background: none;
+      border: none;
+      color: #93C5FD;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+
+    .shop-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 2rem;
+      align-items: start;
+      padding: 2.5rem 0 4.5rem;
+    }
+
+    .filter-sidebar {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      position: sticky;
+      top: 90px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .filter-group {
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .filter-group:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .filter-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      padding: 0.32rem 0;
+      cursor: pointer;
+    }
+
+    .filter-option input[type="radio"],
+    .filter-option input[type="checkbox"] {
+      accent-color: var(--brand-primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    .shop-toolbar {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.15rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .sort-select {
+      padding: 0.48rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.88rem;
+    }
+
+    /* ==========================================================================
+       PRODUCT DETAIL PAGE (product.html)
+       ========================================================================== */
+    .pdp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 2.5rem;
+      padding: 2.5rem 0;
+      align-items: start;
+    }
+
+    .pdp-gallery {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .pdp-main-stage {
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-lg);
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border-light);
+    }
+
+    .pdp-main-stage svg {
+      max-height: 250px;
+      width: auto;
+    }
+
+    .pdp-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .pdp-thumb {
+      background-color: var(--bg-subtle);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.65rem;
+      height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .pdp-thumb.active, .pdp-thumb:hover {
+      border-color: var(--brand-primary);
+      background-color: var(--brand-soft);
+      color: var(--brand-primary);
+    }
+
+    .pdp-info-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .pdp-price-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      margin: 1.25rem 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .pdp-price {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .variant-group {
+      margin-bottom: 1.35rem;
+    }
+
+    .variant-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+      color: var(--text-primary);
+    }
+
+    .variant-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .variant-pill {
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background-color: var(--bg-card);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .variant-pill:hover {
+      border-color: var(--brand-primary);
+    }
+
+    .variant-pill.active {
+      border-color: var(--brand-primary);
+      background-color: var(--brand-soft);
+      color: var(--brand-primary);
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      background-color: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+
+    .spec-table tr {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .spec-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .spec-table th {
+      text-align: left;
+      padding: 0.85rem 1.1rem;
+      width: 34%;
+      background-color: var(--bg-subtle);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .spec-table td {
+      padding: 0.85rem 1.1rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       ABOUT PAGE (about.html) & CONTACT PAGE (contact.html)
+       ========================================================================== */
+    .cards-3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .cards-2-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .info-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.93rem;
+      color: var(--text-primary);
+    }
+
+    .check-icon {
+      color: var(--accent-emerald);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.72rem 0.95rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color var(--transition-fast);
+    }
+
+    .form-control:focus {
+      border-color: var(--brand-primary);
+      background-color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       CART DRAWER & TOAST NOTIFICATION (No alert() dialogs)
+       ========================================================================== */
+    .cart-drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      z-index: 200;
+      justify-content: flex-end;
+    }
+
+    .cart-drawer-backdrop.open {
+      display: flex;
+    }
+
+    .cart-drawer-panel {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--bg-card);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cart-drawer-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .cart-drawer-footer {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid var(--border-light);
+      background-color: var(--bg-subtle);
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 0.9rem 1.25rem;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--accent-emerald);
+      box-shadow: var(--shadow-lg);
+      z-index: 300;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      gap: 0.65rem;
+      max-width: 360px;
+    }
+
+    .toast-banner.show {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--bg-dark);
+      color: var(--text-on-dark-muted);
+      padding: 4rem 0 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .footer-heading {
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-links button, .footer-links a {
+      background: none;
+      border: none;
+      color: var(--text-on-dark-muted);
+      cursor: pointer;
+      text-align: left;
+      transition: color var(--transition-fast);
+    }
+
+    .footer-links button:hover, .footer-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.84rem;
+    }
+
+    /* ==========================================================================
+       FILE 3: css/responsive.css
+       Mobile-First & Breakpoint Adaptations (<640px, 640-1024px, >1024px)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+      }
+
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .shop-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-sidebar {
+        position: static;
+      }
+
+      .pdp-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-toggle {
+        display: inline-flex;
+      }
+
+      .cards-3-grid,
+      .cards-2-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-section {
+        padding: 3rem 0 2.75rem;
+      }
+
+      .hero-metrics {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .header-search-btn span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       SHARED HEADER & ANNOUNCEMENT BAR (Included across all pages)
+       Weekly Maintenance Tip: Update promo text or WhatsApp hotline below.
+       ======================================================================== -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <div class="announcement-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Same-Day Lagos Dispatch &bull; Insured Nationwide Delivery</span>
+      </div>
+      <div>
+        <span>WhatsApp Desk: <strong>+234 800 865 8474</strong> &bull; 30-Day Hardware Warranty</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Custom SVG Brand Logo (Light Variant for Dark Navbar) -->
+      <a class="brand-logo" onclick="navigateTo('home')" role="button" tabindex="0" aria-label="VoltGrid Home">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="4" y="2" width="32" height="36" rx="8" fill="#1E293B" stroke="#3B82F6" stroke-width="2.5"/>
+          <rect x="15" y="5.5" width="10" height="2" rx="1" fill="#64748B"/>
+          <path d="M14 13L19.5 27L26.5 11H21.5L19 18L16.8 13H14Z" fill="#60A5FA"/>
+          <path d="M21 17L17.5 23.5H21L19.5 29.5L25 22H21.2L21 17Z" fill="#10B981"/>
+        </svg>
+        <div class="brand-wordmark">Volt<span>Grid</span></div>
+      </a>
+
+      <!-- Primary Navigation -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links" id="desktopNav">
+          <li><button class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</button></li>
+          <li><button class="nav-link" data-page="shop" onclick="navigateTo('shop')">Shop</button></li>
+          <li><button class="nav-link" data-page="product" onclick="navigateTo('product')">Product</button></li>
+          <li><button class="nav-link" data-page="about" onclick="navigateTo('about')">About</button></li>
+          <li><button class="nav-link" data-page="contact" onclick="navigateTo('contact')">Contact</button></li>
+        </ul>
+      </nav>
+
+      <!-- Search, Cart & Mobile Toggle -->
+      <div class="header-actions">
+        <button class="header-search-btn" onclick="toggleSearchBar()" aria-label="Search gadgets">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search</span>
+        </button>
+
+        <button class="cart-btn" onclick="toggleCartDrawer(true)" aria-label="Open shopping cart">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-count" id="headerCartCount">0</span>
+        </button>
+
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu" aria-expanded="false" id="mobileMenuBtn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Search Drawer -->
+    <div class="search-bar-overlay" id="searchBarOverlay">
+      <div class="container">
+        <form class="search-form-inline" onsubmit="handleHeaderSearch(event)">
+          <input type="search" id="globalSearchInput" class="search-input" placeholder="Search iPhone 15 Pro, MacBook Air, Galaxy S24, Power Bank..." />
+          <button type="submit" class="btn btn-primary btn-sm">Find Tech</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul class="mobile-nav-list">
+        <li><button class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</button></li>
+        <li><button class="nav-link" data-page="shop" onclick="navigateTo('shop')">Shop Gadgets</button></li>
+        <li><button class="nav-link" data-page="product" onclick="navigateTo('product')">Featured Product Specs</button></li>
+        <li><button class="nav-link" data-page="about" onclick="navigateTo('about')">About &amp; Grading Policy</button></li>
+        <li><button class="nav-link" data-page="contact" onclick="navigateTo('contact')">Contact &amp; WhatsApp Desk</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       PAGE 1: index.html (HOMEPAGE)
+       ======================================================================== -->
+  <main id="page-home" class="page-view active">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span>&#9889; Verified Smartphones, Laptops &amp; Smart Gear</span>
+          </div>
+          <h1 class="hero-title">
+            Smart Tech. <span class="highlight">Zero Guesswork.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Verified devices, transparent specs, delivered fast. Shop factory-sealed flagships and 40-point inspected Certified Pre-Owned devices backed by real warranty support.
+          </p>
+          <div class="hero-ctas">
+            <button class="btn btn-primary" onclick="navigateTo('shop')">
+              Shop Gadgets
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <button class="btn btn-secondary-dark" onclick="filterShopByCondition('Certified Pre-Owned')">
+              Explore Certified Deals
+            </button>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-val">40-Point</div>
+              <div class="metric-label">Diagnostic Inspection</div>
+            </div>
+            <div>
+              <div class="metric-val">Up to 12 Mo</div>
+              <div class="metric-label">Written Hardware Warranty</div>
+            </div>
+            <div>
+              <div class="metric-val">Same-Day</div>
+              <div class="metric-label">Lagos Express Delivery</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Featured Spotlight Card -->
+        <aside class="hero-showcase" aria-label="Spotlight Device">
+          <div class="showcase-top">
+            <span class="badge-condition badge-new" style="position:static;">Brand New &bull; Factory Unlocked</span>
+            <span style="font-size:0.8rem; color:#94A3B8;">In Stock &bull; Ready to Ship</span>
+          </div>
+
+          <div class="showcase-visual" id="heroSpotlightSvg"></div>
+
+          <div>
+            <div style="font-size:0.78rem; color:#60A5FA; font-weight:700; text-transform:uppercase;">Flagship Smartphone</div>
+            <h2 style="font-size:1.35rem; color:#FFFFFF; margin:0.2rem 0;">iPhone 15 Pro Max (256GB)</h2>
+            <div class="showcase-specs">
+              <span class="dark-spec-pill">6.7" Super Retina XDR</span>
+              <span class="dark-spec-pill">A17 Pro Chip</span>
+              <span class="dark-spec-pill">Natural Titanium</span>
+              <span class="dark-spec-pill">12-Mo Apple Warranty</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+              <div>
+                <div style="font-size:0.75rem; color:#94A3B8;">Transparent Price</div>
+                <div style="font-family:var(--font-heading); font-size:1.55rem; font-weight:800; color:#FFFFFF;">&#8358;1,820,000</div>
+              </div>
+              <div style="display:flex; gap:0.5rem;">
+                <button class="btn btn-primary btn-sm" onclick="openProductDetail('iphone-15-pro-max')">Inspect Specs</button>
+                <a class="btn btn-whatsapp btn-sm" href="https://wa.me/2348008658474?text=Hello%20VoltGrid!%20I%20want%20to%20order%20the%20iPhone%2015%20Pro%20Max%20(256GB)%20-%20Brand%20New." target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Trust Signals Strip -->
+    <section class="trust-strip" aria-label="VoltGrid Buyer Guarantees">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon emerald">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <div class="trust-title">Honest Condition Grading</div>
+            <div class="trust-desc">Clear Brand New vs. Grade A+ UK-Used</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+          </div>
+          <div>
+            <div class="trust-title">Verified Battery Health</div>
+            <div class="trust-desc">Minimum 88%+ health on pre-owned</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon emerald">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="trust-title">Written Warranty Included</div>
+            <div class="trust-desc">30-day VoltGrid + manufacturer cover</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <div>
+            <div class="trust-title">Instant WhatsApp Ordering</div>
+            <div class="trust-desc">Confirm serial &amp; live photos before dispatch</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Strip -->
+    <section class="section" style="padding-bottom: 1.5rem;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Browse By Category</div>
+            <h2 class="section-title">Everything In Your Tech Grid</h2>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="navigateTo('shop')">View All Catalog &rarr;</button>
+        </div>
+
+        <div class="category-grid">
+          <div class="category-card" onclick="filterShopByCategory('Smartphones')">
+            <div class="category-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <div class="category-name">Smartphones</div>
+            <div class="category-count">New &amp; Certified Used</div>
+          </div>
+
+          <div class="category-card" onclick="filterShopByCategory('Laptops & Tablets')">
+            <div class="category-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+            </div>
+            <div class="category-name">Laptops &amp; Tablets</div>
+            <div class="category-count">MacBooks, Windows &amp; iPad</div>
+          </div>
+
+          <div class="category-card" onclick="filterShopByCategory('Audio')">
+            <div class="category-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            </div>
+            <div class="category-name">Audio</div>
+            <div class="category-count">ANC Earbuds &amp; Speakers</div>
+          </div>
+
+          <div class="category-card" onclick="filterShopByCategory('Wearables')">
+            <div class="category-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6V3h6v3"/><path d="M9 18v3h6v-3"/></svg>
+            </div>
+            <div class="category-name">Wearables</div>
+            <div class="category-count">Smartwatches &amp; Bands</div>
+          </div>
+
+          <div class="category-card" onclick="filterShopByCategory('Power & Accessories')">
+            <div class="category-icon-wrap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div class="category-name">Power &amp; Accessories</div>
+            <div class="category-count">GaN Chargers &amp; Banks</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Gadgets Grid -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Weekly Featured Lineup</div>
+            <h2 class="section-title">Verified Devices Ready For Dispatch</h2>
+            <p class="section-subtitle">Every listing includes exact storage, processor specs, condition badge, and warranty coverage.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="navigateTo('shop')">Open Full Shop &amp; Filters</button>
+        </div>
+
+        <!-- Populated dynamically from clean JS catalog -->
+        <div class="products-grid" id="homeFeaturedGrid"></div>
+      </div>
+    </section>
+
+    <!-- Condition Transparency Callout -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div style="background-color: var(--bg-dark); color: #FFFFFF; border-radius: var(--radius-xl); padding: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: center;">
+          <div>
+            <div class="section-kicker" style="color:#60A5FA;">Zero Guesswork Grading</div>
+            <h2 style="font-size:1.75rem; margin-bottom:0.75rem;">Brand New vs. Certified Pre-Owned — Clearly Labeled</h2>
+            <p style="color:#CBD5E1; font-size:0.96rem; margin-bottom:1.25rem;">
+              Never wonder if a phone was refurbished or opened. Our Certified Pre-Owned (Grade A+ UK-Used) devices undergo a 40-point hardware, FaceID/TouchID, TrueTone, and battery check before hitting our shelf.
+            </p>
+            <button class="btn btn-primary btn-sm" onclick="navigateTo('about')">Read Our Grading Standards</button>
+          </div>
+          <div style="display:grid; gap:1rem;">
+            <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:var(--radius-md); padding:1.15rem;">
+              <div style="font-weight:700; color:#34D399; margin-bottom:0.25rem;">&#10003; Brand New (Factory Sealed)</div>
+              <div style="font-size:0.86rem; color:#CBD5E1;">Unactivated, original box &amp; accessories, full manufacturer warranty + VoltGrid receipt.</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:var(--radius-md); padding:1.15rem;">
+              <div style="font-weight:700; color:#FBBF24; margin-bottom:0.25rem;">&#10003; Certified Pre-Owned (Grade A+)</div>
+              <div style="font-size:0.86rem; color:#CBD5E1;">Clean factory parts, zero screen burn, 88%–100% battery health, 30-day VoltGrid hardware warranty.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PAGE 2: shop.html (SHOP & INTERACTIVE FILTERS)
+       ======================================================================== -->
+  <main id="page-shop" class="page-view">
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb">
+          <button onclick="navigateTo('home')">Home</button>
+          <span>/</span>
+          <span>Shop Catalog</span>
+        </div>
+        <h1 style="font-size:2.1rem; font-weight:800;">Shop Verified Gadgets</h1>
+        <p style="color:#CBD5E1; margin-top:0.35rem;">Filter by category, brand, condition grade, or budget to find your exact match.</p>
+      </div>
+    </section>
+
+    <section class="container shop-layout">
+      <!-- Filter Controls Sidebar -->
+      <aside class="filter-sidebar" aria-label="Product Filters">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <h2 style="font-size:1.05rem; font-weight:800;">Filter Devices</h2>
+          <button onclick="resetShopFilters()" style="background:none; border:none; color:var(--brand-primary); font-size:0.82rem; font-weight:600; cursor:pointer;">Reset All</button>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="filter-group">
+          <div class="filter-title">Category</div>
+          <label class="filter-option"><input type="radio" name="filterCategory" value="All" checked onchange="applyShopFilters()"> All Categories</label>
+          <label class="filter-option"><input type="radio" name="filterCategory" value="Smartphones" onchange="applyShopFilters()"> Smartphones</label>
+          <label class="filter-option"><input type="radio" name="filterCategory" value="Laptops & Tablets" onchange="applyShopFilters()"> Laptops &amp; Tablets</label>
+          <label class="filter-option"><input type="radio" name="filterCategory" value="Audio" onchange="applyShopFilters()"> Audio</label>
+          <label class="filter-option"><input type="radio" name="filterCategory" value="Wearables" onchange="applyShopFilters()"> Wearables</label>
+          <label class="filter-option"><input type="radio" name="filterCategory" value="Power & Accessories" onchange="applyShopFilters()"> Power &amp; Accessories</label>
+        </div>
+
+        <!-- Condition Grade Filter -->
+        <div class="filter-group">
+          <div class="filter-title">Condition Grade</div>
+          <label class="filter-option"><input type="radio" name="filterCondition" value="All" checked onchange="applyShopFilters()"> All Conditions</label>
+          <label class="filter-option"><input type="radio" name="filterCondition" value="Brand New" onchange="applyShopFilters()"> Brand New</label>
+          <label class="filter-option"><input type="radio" name="filterCondition" value="Certified Pre-Owned" onchange="applyShopFilters()"> Certified Pre-Owned</label>
+        </div>
+
+        <!-- Brand Filter -->
+        <div class="filter-group">
+          <div class="filter-title">Brand</div>
+          <label class="filter-option"><input type="radio" name="filterBrand" value="All" checked onchange="applyShopFilters()"> All Brands</label>
+          <label class="filter-option"><input type="radio" name="filterBrand" value="Apple" onchange="applyShopFilters()"> Apple</label>
+          <label class="filter-option"><input type="radio" name="filterBrand" value="Samsung" onchange="applyShopFilters()"> Samsung</label>
+          <label class="filter-option"><input type="radio" name="filterBrand" value="Google" onchange="applyShopFilters()"> Google Pixel</label>
+          <label class="filter-option"><input type="radio" name="filterBrand" value="Sony" onchange="applyShopFilters()"> Sony</label>
+          <label class="filter-option"><input type="radio" name="filterBrand" value="Anker" onchange="applyShopFilters()"> Anker</label>
+        </div>
+
+        <!-- Price Range Filter -->
+        <div class="filter-group">
+          <div class="filter-title">Budget Range</div>
+          <label class="filter-option"><input type="radio" name="filterPrice" value="All" checked onchange="applyShopFilters()"> Any Price</label>
+          <label class="filter-option"><input type="radio" name="filterPrice" value="under-300k" onchange="applyShopFilters()"> Under &#8358;300,000</label>
+          <label class="filter-option"><input type="radio" name="filterPrice" value="300k-1m" onchange="applyShopFilters()"> &#8358;300,000 – &#8358;1,000,000</label>
+          <label class="filter-option"><input type="radio" name="filterPrice" value="above-1m" onchange="applyShopFilters()"> Above &#8358;1,000,000</label>
+        </div>
+      </aside>
+
+      <!-- Shop Main Grid Area -->
+      <div>
+        <div class="shop-toolbar">
+          <div style="font-size:0.9rem; color:var(--text-muted);">
+            Showing <strong id="shopResultCount" style="color:var(--text-primary);">0</strong> verified devices
+          </div>
+          <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+            <input type="search" id="shopInlineSearch" class="sort-select" placeholder="Filter by keyword..." oninput="applyShopFilters()" />
+            <select id="shopSortSelect" class="sort-select" onchange="applyShopFilters()" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products-grid" id="shopProductsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PAGE 3: product.html (PRODUCT DETAILS, VARIANT SELECTOR & SPECS)
+       ======================================================================== -->
+  <main id="page-product" class="page-view">
+    <section class="page-banner" style="padding: 1.85rem 0;">
+      <div class="container">
+        <div class="breadcrumb">
+          <button onclick="navigateTo('home')">Home</button>
+          <span>/</span>
+          <button onclick="navigateTo('shop')">Shop</button>
+          <span>/</span>
+          <span id="pdpBreadcrumbName">Device Details</span>
+        </div>
+        <h1 id="pdpBannerTitle" style="font-size:1.75rem; font-weight:800;">Product Specifications &amp; Grading</h1>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="pdp-grid">
+        <!-- Left Column: Visual Stage & Inspection Checklist -->
+        <div>
+          <div class="pdp-gallery">
+            <div class="pdp-main-stage" id="pdpMainVisual"></div>
+            <div class="pdp-thumbs">
+              <button class="pdp-thumb active" onclick="setPdpAngle('Front Display & Frame', this)">Front Display</button>
+              <button class="pdp-thumb" onclick="setPdpAngle('Camera Array & Finish', this)">Camera &amp; Finish</button>
+              <button class="pdp-thumb" onclick="setPdpAngle('Box & Warranty Seal', this)">Box &amp; Seal</button>
+            </div>
+            <div id="pdpAngleCaption" style="text-align:center; font-size:0.82rem; color:var(--text-muted); margin-top:0.75rem;">
+              Viewing: Front Display &amp; Frame (Actual unit inspection photos available on WhatsApp)
+            </div>
+          </div>
+
+          <!-- 40-Point Verification Card -->
+          <div class="info-panel" style="margin-top:1.5rem;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <h3 style="font-size:1.05rem; font-weight:800;">VoltGrid Verification Report</h3>
+              <span class="stock-pill">Passed 40/40 Checks</span>
+            </div>
+            <ul class="checklist">
+              <li><span class="check-icon">&#10003;</span> <span>Clean IMEI / Serial Number — Factory unlocked for all global networks</span></li>
+              <li><span class="check-icon">&#10003;</span> <span>Original OLED / Retina display with verified TrueTone &amp; touch response</span></li>
+              <li><span class="check-icon">&#10003;</span> <span>Biometrics (Face ID / Fingerprint), cameras, speakers &amp; mics tested</span></li>
+              <li><span class="check-icon">&#10003;</span> <span>Includes official VoltGrid receipt + 30-day hardware warranty</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Variant Selector, Pricing & Order Actions -->
+        <div class="pdp-info-card">
+          <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.65rem;">
+            <span id="pdpCategoryBadge" class="product-cat" style="margin:0;">SMARTPHONES</span>
+            <span>&bull;</span>
+            <span id="pdpConditionPill" class="badge-condition badge-new" style="position:static;">Brand New</span>
+          </div>
+
+          <h2 id="pdpTitle" style="font-size:1.85rem; font-weight:800; margin-bottom:0.4rem;">iPhone 15 Pro Max</h2>
+          <p id="pdpSummary" style="color:var(--text-muted); font-size:0.96rem;">
+            Aerospace-grade titanium design, A17 Pro chip, and 5x Telephoto pro camera system.
+          </p>
+
+          <div class="pdp-price-box">
+            <div>
+              <div style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Configured Price</div>
+              <div class="pdp-price" id="pdpDynamicPrice">&#8358;1,820,000</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="stock-pill" id="pdpStockStatus">In Stock (4 units)</div>
+              <div id="pdpWarrantyNote" style="font-size:0.78rem; color:var(--text-muted); margin-top:0.2rem;">12-Month Warranty</div>
+            </div>
+          </div>
+
+          <!-- Variant Selector 1: Storage / Capacity -->
+          <div class="variant-group">
+            <label class="variant-label">1. Select Storage / Configuration</label>
+            <div class="variant-pills" id="pdpStorageOptions"></div>
+          </div>
+
+          <!-- Variant Selector 2: Condition Grade -->
+          <div class="variant-group">
+            <label class="variant-label">2. Select Condition Grade</label>
+            <div class="variant-pills" id="pdpConditionOptions"></div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem; margin-top:1.5rem;">
+            <button class="btn btn-primary" onclick="addCurrentPdpToCart()">
+              Add to Cart
+            </button>
+            <a id="pdpWhatsappBtn" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener">
+              Order via WhatsApp
+            </a>
+          </div>
+
+          <!-- Full Spec Breakdown Table -->
+          <div style="margin-top:2rem;">
+            <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.5rem;">Technical Specifications</h3>
+            <table class="spec-table" id="pdpSpecTable"></table>
+          </div>
+
+          <!-- Complementary Accessory Pairing -->
+          <div style="margin-top:1.75rem; background-color:var(--brand-soft); border:1px solid #BFDBFE; border-radius:var(--radius-md); padding:1.15rem;">
+            <div style="font-size:0.8rem; font-weight:700; color:var(--brand-primary); text-transform:uppercase;">Recommended Bundle Add-On</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; margin-top:0.35rem;">
+              <div>
+                <div style="font-weight:700; font-size:0.95rem;">Anker 45W GaN Fast Charger + Tempered Glass Kit</div>
+                <div style="font-size:0.82rem; color:var(--text-muted);">Protect &amp; fast-charge safely from day one &bull; <strong>&#8358;42,000</strong></div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="addAccessoryBundle()">+ Add Bundle</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PAGE 4: about.html (VISION, MISSION, MOTTO & GRADING POLICY)
+       ======================================================================== -->
+  <main id="page-about" class="page-view">
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb">
+          <button onclick="navigateTo('home')">Home</button>
+          <span>/</span>
+          <span>About VoltGrid</span>
+        </div>
+        <h1 style="font-size:2.2rem; font-weight:800;">Smart Tech. Zero Guesswork.</h1>
+        <p style="color:#CBD5E1; max-width:650px; margin-top:0.45rem;">
+          Verified devices, transparent specs, delivered fast. Learn how VoltGrid removes uncertainty from buying smartphones, laptops, and accessories.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Vision, Mission, Motto Cards -->
+        <div class="cards-3-grid" style="margin-bottom:3rem;">
+          <div class="info-panel">
+            <div class="section-kicker">Our Mission</div>
+            <h2 style="font-size:1.3rem; margin-bottom:0.65rem;">Effortless &amp; Trustworthy Tech</h2>
+            <p style="color:var(--text-muted); font-size:0.95rem;">
+              "To make buying authentic smartphones, laptops, and everyday tech effortless and trustworthy through honest grading, fair pricing, and responsive customer support."
+            </p>
+          </div>
+
+          <div class="info-panel">
+            <div class="section-kicker">Our Vision</div>
+            <h2 style="font-size:1.3rem; margin-bottom:0.65rem;">Regional Standard of Trust</h2>
+            <p style="color:var(--text-muted); font-size:0.95rem;">
+              "To become the most trusted destination for reliable personal tech and smart accessories across our region."
+            </p>
+          </div>
+
+          <div class="info-panel" style="background-color:var(--bg-dark); color:#FFFFFF;">
+            <div class="section-kicker" style="color:#60A5FA;">Brand Motto</div>
+            <h2 style="font-size:1.3rem; margin-bottom:0.65rem;">"Verified devices, transparent specs, delivered fast."</h2>
+            <p style="color:#CBD5E1; font-size:0.92rem;">
+              Every listing shows exact battery health, condition grade, and warranty terms upfront—no hidden flaws.
+            </p>
+          </div>
+        </div>
+
+        <!-- Device Grading & Warranty Breakdown -->
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Buyer Protection</div>
+            <h2 class="section-title">How We Grade &amp; Warrant Every Device</h2>
+          </div>
+        </div>
+
+        <div class="cards-2-grid">
+          <div class="info-panel">
+            <span class="badge-condition badge-new" style="position:static; display:inline-block; margin-bottom:0.75rem;">Tier 1 &bull; Brand New</span>
+            <h3 style="font-size:1.25rem; margin-bottom:0.5rem;">Factory Sealed &amp; Unactivated</h3>
+            <p style="color:var(--text-muted); font-size:0.93rem;">
+              Sourced directly from authorized distributors. Serial numbers can be verified on Apple, Samsung, or Google portals before breaking the seal.
+            </p>
+            <ul class="checklist">
+              <li><span class="check-icon">&#10003;</span> Original factory pull-tabs and complete in-box cables</li>
+              <li><span class="check-icon">&#10003;</span> 100% battery health &amp; zero cycle count</li>
+              <li><span class="check-icon">&#10003;</span> 12-month official manufacturer warranty</li>
+            </ul>
+          </div>
+
+          <div class="info-panel">
+            <span class="badge-condition badge-used" style="position:static; display:inline-block; margin-bottom:0.75rem;">Tier 2 &bull; Certified Pre-Owned (Grade A+)</span>
+            <h3 style="font-size:1.25rem; margin-bottom:0.5rem;">40-Point Inspected UK-Used</h3>
+            <p style="color:var(--text-muted); font-size:0.93rem;">
+              Carefully selected pre-owned flagships with clean housing, original factory parts, and zero water damage or board repairs.
+            </p>
+            <ul class="checklist">
+              <li><span class="check-icon">&#10003;</span> Verified 88%–100% battery health disclosed before purchase</li>
+              <li><span class="check-icon">&#10003;</span> Live video &amp; diagnostic report sent via WhatsApp on request</li>
+              <li><span class="check-icon">&#10003;</span> 30-day VoltGrid hardware replacement/repair warranty</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PAGE 5: contact.html (CONTACT, PICKUP HUB & WHATSAPP ORDER SUPPORT)
+       ======================================================================== -->
+  <main id="page-contact" class="page-view">
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb">
+          <button onclick="navigateTo('home')">Home</button>
+          <span>/</span>
+          <span>Contact &amp; Support</span>
+        </div>
+        <h1 style="font-size:2.1rem; font-weight:800;">Talk To A Tech Specialist</h1>
+        <p style="color:#CBD5E1; margin-top:0.35rem;">Need live video of a Certified Pre-Owned phone, bulk corporate quotes, or dispatch tracking? Reach us instantly.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cards-2-grid">
+        <!-- Left: Direct Channels & Pickup Hub -->
+        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+          <div class="info-panel" style="border-left: 4px solid var(--whatsapp-green);">
+            <div class="section-kicker" style="color:var(--whatsapp-green);">Fastest Response (&lt; 5 Mins)</div>
+            <h2 style="font-size:1.35rem; margin-bottom:0.5rem;">WhatsApp Order &amp; Verification Desk</h2>
+            <p style="color:var(--text-muted); font-size:0.93rem; margin-bottom:1.1rem;">
+              Chat directly with our sales engineers to verify IMEI numbers, request live device videos, or arrange payment-on-delivery within Lagos.
+            </p>
+            <a class="btn btn-whatsapp" href="https://wa.me/2348008658474?text=Hello%20VoltGrid%20Support!%20I%20would%20like%20to%20inquire%20about%20a%20device." target="_blank" rel="noopener">
+              Start WhatsApp Chat (+234 800 865 8474)
+            </a>
+          </div>
+
+          <div class="info-panel">
+            <h3 style="font-size:1.15rem; margin-bottom:0.85rem;">Experience Hub &amp; Hours</h3>
+            <ul class="checklist">
+              <li><strong>Pickup &amp; Inspection Lounge:</strong> <span>Suite 204, Tech Plaza, Ikeja / Lekki Phase 1 Express Hub, Lagos</span></li>
+              <li><strong>Operating Hours:</strong> <span>Monday – Saturday: 9:00 AM – 7:00 PM (WAT)</span></li>
+              <li><strong>Email Desk:</strong> <span>support@voltgridtech.com</span></li>
+              <li><strong>Nationwide Courier:</strong> <span>24–48 hrs insured delivery to Abuja, Port Harcourt, Ibadan, Enugu &amp; Kano</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Inquiry Form -->
+        <div class="info-panel">
+          <h2 style="font-size:1.35rem; margin-bottom:0.35rem;">Send A Device Request</h2>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.25rem;">
+            Looking for a specific storage size, swap quote, or corporate laptop bundle? Fill out the form below.
+          </p>
+
+          <form onsubmit="handleContactSubmit(event)">
+            <div class="form-group">
+              <label class="form-label" for="contactName">Your Name</label>
+              <input type="text" id="contactName" class="form-control" placeholder="e.g. Chinedu Okafor" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contactPhone">WhatsApp / Phone Number</label>
+              <input type="tel" id="contactPhone" class="form-control" placeholder="e.g. +234 803 123 4567" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contactTopic">Inquiry Type</label>
+              <select id="contactTopic" class="form-control">
+                <option value="Device Order & Availability">Device Order &amp; Availability</option>
+                <option value="Certified Pre-Owned Video Request">Certified Pre-Owned Video Request</option>
+                <option value="Warranty & After-Sales Support">Warranty &amp; After-Sales Support</option>
+                <option value="Corporate / Bulk Procurement">Corporate / Bulk Procurement</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contactMessage">Device Specs or Question</label>
+              <textarea id="contactMessage" rows="4" class="form-control" placeholder="Tell us the model, preferred storage, and condition (Brand New or Certified Pre-Owned)..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Submit Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SHARED FOOTER (Maintenance-Friendly Structure)
+       Quarterly Maintenance Tip: Update store address, social links & copyright.
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" onclick="navigateTo('home')" style="margin-bottom:1rem;">
+            <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="4" y="2" width="32" height="36" rx="8" fill="#1E293B" stroke="#3B82F6" stroke-width="2.5"/>
+              <path d="M14 13L19.5 27L26.5 11H21.5L19 18L16.8 13H14Z" fill="#60A5FA"/>
+              <path d="M21 17L17.5 23.5H21L19.5 29.5L25 22H21.2L21 17Z" fill="#10B981"/>
+            </svg>
+            <div class="brand-wordmark" style="color:#FFFFFF;">Volt<span>Grid</span></div>
+          </a>
+          <p style="font-size:0.9rem; line-height:1.65; margin-bottom:1rem;">
+            <strong>Smart Tech. Zero Guesswork.</strong><br/>
+            Verified devices, transparent specs, delivered fast. Your trusted source for factory-sealed and 40-point certified gadgets.
+          </p>
+          <div style="font-size:0.82rem; color:#60A5FA; font-weight:600;">
+            &#10003; 100% Authentic Devices &bull; Written Warranty
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-heading">Quick Navigation</div>
+          <ul class="footer-links">
+            <li><button onclick="navigateTo('home')">Home</button></li>
+            <li><button onclick="navigateTo('shop')">Shop All Gadgets</button></li>
+            <li><button onclick="navigateTo('product')">Featured Device Specs</button></li>
+            <li><button onclick="navigateTo('about')">About &amp; Grading Policy</button></li>
+            <li><button onclick="navigateTo('contact')">Contact &amp; WhatsApp Desk</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Categories</div>
+          <ul class="footer-links">
+            <li><button onclick="filterShopByCategory('Smartphones')">Smartphones</button></li>
+            <li><button onclick="filterShopByCategory('Laptops & Tablets')">Laptops &amp; Tablets</button></li>
+            <li><button onclick="filterShopByCategory('Audio')">Audio &amp; Earbuds</button></li>
+            <li><button onclick="filterShopByCategory('Wearables')">Smartwatches &amp; Wearables</button></li>
+            <li><button onclick="filterShopByCategory('Power & Accessories')">Power Banks &amp; Chargers</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Customer Support</div>
+          <ul class="footer-links">
+            <li><span>WhatsApp: +234 800 865 8474</span></li>
+            <li><span>Email: support@voltgridtech.com</span></li>
+            <li><span>Hours: Mon–Sat, 9am – 7pm</span></li>
+            <li><a href="https://wa.me/2348008658474?text=Hello%20VoltGrid!%20I%20need%20help%20choosing%20a%20gadget." target="_blank" rel="noopener" style="color:#34D399; font-weight:600;">Chat on WhatsApp &rarr;</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 VoltGrid Technologies. All rights reserved.</div>
+        <div>Built for clarity, speed, and zero-guesswork tech shopping.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       SLIDE-OVER CART DRAWER & TOAST FEEDBACK
+       ======================================================================== -->
+  <div class="cart-drawer-backdrop" id="cartDrawerBackdrop" onclick="if(event.target===this) toggleCartDrawer(false)">
+    <div class="cart-drawer-panel" role="dialog" aria-label="Shopping Cart">
+      <div class="cart-drawer-header">
+        <h3 style="font-size:1.15rem; font-weight:800;">Your VoltGrid Cart</h3>
+        <button onclick="toggleCartDrawer(false)" style="background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--text-muted);" aria-label="Close Cart">&times;</button>
+      </div>
+      <div class="cart-drawer-body" id="cartItemsContainer">
+        <p style="color:var(--text-muted); text-align:center; padding:2rem 0;">Your cart is currently empty.</p>
+      </div>
+      <div class="cart-drawer-footer">
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem; margin-bottom:1rem;">
+          <span>Estimated Total</span>
+          <span id="cartTotalDisplay">&#8358;0</span>
+        </div>
+        <button class="btn btn-whatsapp" style="width:100%;" onclick="checkoutViaWhatsApp()">
+          Complete Order via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toastBanner" role="status">
+    <span id="toastMessage">Added to cart!</span>
+  </div>
+
+  <!-- ========================================================================
+       LIGHTWEIGHT VANILLA JS: Catalog Data, SVG Illustrations, Filtering & Cart
+       Weekly Maintenance Tip: Edit prices, stock counts, or add new items in
+       the `VOLTGRID_CATALOG` array below.
+       ======================================================================== -->
+  <script>
+    const WHATSAPP_NUMBER = "2348008658474";
+
+    /* Crisp Custom SVG Device Illustrations (Zero external broken images) */
+    const DEVICE_SVGS = {
+      phonePro: `
+        <svg viewBox="0 0 160 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="34" y="10" width="92" height="200" rx="18" fill="#0F172A" stroke="#475569" stroke-width="3"/>
+          <rect x="40" y="16" width="80" height="188" rx="14" fill="url(#phoneGrad1)"/>
+          <rect x="64" y="22" width="32" height="8" rx="4" fill="#090E1A"/>
+          <circle cx="58" cy="46" r="11" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+          <circle cx="58" cy="72" r="11" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+          <circle cx="82" cy="59" r="11" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+          <defs>
+            <linearGradient id="phoneGrad1" x1="40" y1="16" x2="120" y2="204" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#1E3A8A"/>
+              <stop offset="0.5" stop-color="#2563EB"/>
+              <stop offset="1" stop-color="#0F172A"/>
+            </linearGradient>
+          </defs>
+        </svg>`,
+      phoneUltra: `
+        <svg viewBox="0 0 160 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="33" y="10" width="94" height="200" rx="10" fill="#1E293B" stroke="#94A3B8" stroke-width="3"/>
+          <rect x="38" y="15" width="84" height="190" rx="7" fill="url(#ultraGrad)"/>
+          <circle cx="80" cy="23" r="3" fill="#0F172A"/>
+          <rect x="132" y="65" width="5" height="90" rx="2.5" fill="#64748B"/>
+          <defs>
+            <linearGradient id="ultraGrad" x1="38" y1="15" x2="122" y2="205" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0F172A"/>
+              <stop offset="0.55" stop-color="#1D4ED8"/>
+              <stop offset="1" stop-color="#10B981"/>
+            </linearGradient>
+          </defs>
+        </svg>`,
+      laptop: `
+        <svg viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="32" y="18" width="176" height="110" rx="10" fill="#0F172A" stroke="#475569" stroke-width="3"/>
+          <rect x="40" y="26" width="160" height="94" rx="5" fill="url(#lapGrad)"/>
+          <path d="M14 128H226L218 140H22L14 128Z" fill="#94A3B8"/>
+          <rect x="102" y="128" width="36" height="4" rx="2" fill="#475569"/>
+          <defs>
+            <linearGradient id="lapGrad" x1="40" y1="26" x2="200" y2="120" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#1E293B"/>
+              <stop offset="0.5" stop-color="#2563EB"/>
+              <stop offset="1" stop-color="#38BDF8"/>
+            </linearGradient>
+          </defs>
+        </svg>`,
+      audio: `
+        <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M42 98V86C42 59.4903 63.4903 38 90 38C116.51 38 138 59.4903 138 86V98" stroke="#1E293B" stroke-width="10" stroke-linecap="round"/>
+          <rect x="28" y="88" width="26" height="52" rx="13" fill="#2563EB"/>
+          <rect x="126" y="88" width="26" height="52" rx="13" fill="#2563EB"/>
+          <rect x="50" y="94" width="8" height="40" rx="4" fill="#0F172A"/>
+          <rect x="122" y="94" width="8" height="40" rx="4" fill="#0F172A"/>
+        </svg>`,
+      watch: `
+        <svg viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M62 14H98L104 48H56L62 14Z" fill="#334155"/>
+          <path d="M56 152H104L98 186H62L56 152Z" fill="#334155"/>
+          <rect x="44" y="44" width="72" height="112" rx="20" fill="#0F172A" stroke="#64748B" stroke-width="3"/>
+          <rect x="51" y="51" width="58" height="98" rx="15" fill="#1E293B"/>
+          <circle cx="80" cy="100" r="20" stroke="#10B981" stroke-width="4"/>
+          <path d="M80 88V100L88 105" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      power: `
+        <svg viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="42" y="24" width="76" height="152" rx="14" fill="#0F172A" stroke="#3B82F6" stroke-width="3"/>
+          <rect x="54" y="40" width="52" height="28" rx="6" fill="#1E293B"/>
+          <text x="64" y="59" fill="#10B981" font-family="sans-serif" font-weight="bold" font-size="14">100%</text>
+          <path d="M84 88L68 114H80L76 138L94 110H82L84 88Z" fill="#60A5FA"/>
+        </svg>`
+    };
+
+    /* Product Catalog Database (Update prices, stock & specs here) */
+    const VOLTGRID_CATALOG = [
+      {
+        id: "iphone-15-pro-max",
+        name: "iPhone 15 Pro Max",
+        brand: "Apple",
+        category: "Smartphones",
+        condition: "Brand New",
+        warranty: "12-Mo Warranty",
+        price: 1820000,
+        stock: "In Stock (4 units)",
+        svg: DEVICE_SVGS.phonePro,
+        keySpecs: ["6.7\" OLED 120Hz", "A17 Pro • 256GB", "48MP ProRAW"],
+        summary: "Aerospace-grade Natural Titanium frame, A17 Pro chip, and 5x Optical Telephoto camera.",
+        storageOptions: [
+          { label: "256GB", delta: 0 },
+          { label: "512GB", delta: 240000 },
+          { label: "1TB", delta: 480000 }
+        ],
+        conditionOptions: [
+          { label: "Brand New (Sealed)", delta: 0, warranty: "12-Month Apple Warranty" },
+          { label: "Certified Pre-Owned (96% Bat)", delta: -360000, warranty: "30-Day VoltGrid Warranty" }
+        ],
+        fullSpecs: {
+          "Display": "6.7-inch Super Retina XDR OLED, ProMotion 120Hz",
+          "Processor": "Apple A17 Pro (3nm, 6-core GPU)",
+          "Camera System": "48MP Main + 12MP Ultra Wide + 12MP 5x Telephoto",
+          "Connectivity": "5G, USB-C (USB 3 10Gbps), Dual eSIM / Nano-SIM",
+          "In The Box": "Device, Braided USB-C Charge Cable, VoltGrid Warranty Card"
+        }
+      },
+      {
+        id: "galaxy-s24-ultra",
+        name: "Samsung Galaxy S24 Ultra",
+        brand: "Samsung",
+        category: "Smartphones",
+        condition: "Brand New",
+        warranty: "12-Mo Warranty",
+        price: 1690000,
+        stock: "In Stock (5 units)",
+        svg: DEVICE_SVGS.phoneUltra,
+        keySpecs: ["6.8\" QHD+ AMOLED", "Snapdragon 8 Gen 3", "Built-in S Pen"],
+        summary: "Titanium frame with anti-reflective Gorilla Armor display, Galaxy AI tools, and 200MP quad camera.",
+        storageOptions: [
+          { label: "256GB / 12GB RAM", delta: 0 },
+          { label: "512GB / 12GB RAM", delta: 195000 }
+        ],
+        conditionOptions: [
+          { label: "Brand New (Sealed)", delta: 0, warranty: "12-Month Samsung Warranty" },
+          { label: "Certified Pre-Owned (Grade A+)", delta: -330000, warranty: "30-Day VoltGrid Warranty" }
+        ],
+        fullSpecs: {
+          "Display": "6.8-inch Dynamic AMOLED 2X, 120Hz, 2600 nits peak",
+          "Processor": "Qualcomm Snapdragon 8 Gen 3 for Galaxy",
+          "Camera System": "200MP Wide + 50MP 5x Periscope + 10MP 3x + 12MP Ultra Wide",
+          "Battery": "5,000mAh with 45W Super Fast Charging 2.0",
+          "Extras": "Integrated Bluetooth S Pen, IP68 Water Resistance"
+        }
+      },
+      {
+        id: "iphone-13-pro-certified",
+        name: "iPhone 13 Pro (128GB)",
+        brand: "Apple",
+        category: "Smartphones",
+        condition: "Certified Pre-Owned",
+        warranty: "30-Day Warranty",
+        price: 745000,
+        stock: "In Stock (6 units)",
+        svg: DEVICE_SVGS.phonePro,
+        keySpecs: ["6.1\" ProMotion", "A15 Bionic • 92% Bat", "Grade A+ UK-Used"],
+        summary: "40-point verified Grade A+ UK-Used iPhone 13 Pro with verified 90%+ battery health and flawless TrueTone OLED.",
+        storageOptions: [
+          { label: "128GB", delta: 0 },
+          { label: "256GB", delta: 75000 }
+        ],
+        conditionOptions: [
+          { label: "Certified Pre-Owned (Grade A+)", delta: 0, warranty: "30-Day VoltGrid Hardware Warranty" }
+        ],
+        fullSpecs: {
+          "Display": "6.1-inch Super Retina XDR with 120Hz ProMotion",
+          "Processor": "Apple A15 Bionic chip",
+          "Battery Health": "Guaranteed 90% – 96% Original Apple Battery",
+          "Cosmetic Grade": "Grade A+ (Zero screen scratches, clean stainless frame)",
+          "Included": "Device, Fast USB-C to Lightning Cable, SIM Ejector, Warranty Slip"
+        }
+      },
+      {
+        id: "macbook-air-m2",
+        name: "MacBook Air 13\" (M2 Chip)",
+        brand: "Apple",
+        category: "Laptops & Tablets",
+        condition: "Brand New",
+        warranty: "12-Mo Warranty",
+        price: 1540000,
+        stock: "In Stock (3 units)",
+        svg: DEVICE_SVGS.laptop,
+        keySpecs: ["13.6\" Liquid Retina", "Apple M2 • 8GB/256GB", "18-Hr Battery"],
+        summary: "Ultra-thin fanless aluminum laptop powered by Apple M2 with MagSafe 3 charging and 1080p FaceTime HD camera.",
+        storageOptions: [
+          { label: "8GB RAM / 256GB SSD", delta: 0 },
+          { label: "16GB RAM / 512GB SSD", delta: 340000 }
+        ],
+        conditionOptions: [
+          { label: "Brand New (Sealed)", delta: 0, warranty: "12-Month Apple Warranty" },
+          { label: "Certified Pre-Owned (Low Cycle)", delta: -290000, warranty: "30-Day VoltGrid Warranty" }
+        ],
+        fullSpecs: {
+          "Display": "13.6-inch Liquid Retina LED-backlit display (500 nits)",
+          "Chipset": "Apple M2 (8-Core CPU, 8-Core GPU, 16-Core Neural Engine)",
+          "Ports": "MagSafe 3, Two Thunderbolt / USB 4 ports, 3.5mm jack",
+          "Weight": "1.24 kg (2.7 pounds) Midnight / Starlight finish",
+          "In The Box": "MacBook Air, 30W USB-C Power Adapter, USB-C to MagSafe 3 Cable"
+        }
+      },
+      {
+        id: "pixel-8-pro",
+        name: "Google Pixel 8 Pro",
+        brand: "Google",
+        category: "Smartphones",
+        condition: "Certified Pre-Owned",
+        warranty: "30-Day Warranty",
+        price: 860000,
+        stock: "In Stock (3 units)",
+        svg: DEVICE_SVGS.phoneUltra,
+        keySpecs: ["6.7\" Super Actua", "Google Tensor G3", "12GB RAM • 128GB"],
+        summary: "Cleanest Android experience with class-leading computational photography, Magic Editor, and 120Hz LTPO OLED.",
+        storageOptions: [
+          { label: "128GB / 12GB RAM", delta: 0 },
+          { label: "256GB / 12GB RAM", delta: 85000 }
+        ],
+        conditionOptions: [
+          { label: "Certified Pre-Owned (Grade A+)", delta: 0, warranty: "30-Day VoltGrid Warranty" },
+          { label: "Brand New (Boxed)", delta: 210000, warranty: "12-Month Warranty" }
+        ],
+        fullSpecs: {
+          "Display": "6.7-inch Super Actua LTPO OLED (1–120Hz)",
+          "Processor": "Google Tensor G3 + Titan M2 security coprocessor",
+          "Camera": "50MP Octa PD Wide + 48MP Ultrawide + 48MP 5x Telephoto",
+          "Unlock Status": "Factory Unlocked (Physical SIM + eSIM)"
+        }
+      },
+      {
+        id: "sony-wh1000xm5",
+        name: "Sony WH-1000XM5 ANC",
+        brand: "Sony",
+        category: "Audio",
+        condition: "Brand New",
+        warranty: "6-Mo Warranty",
+        price: 465000,
+        stock: "In Stock (7 units)",
+        svg: DEVICE_SVGS.audio,
+        keySpecs: ["8-Mic Noise Canceling", "30-Hr Battery Life", "Multipoint Bluetooth"],
+        summary: "Industry-leading active noise cancellation with dual processors, crystal-clear call pickup, and plush carry case.",
+        storageOptions: [
+          { label: "Midnight Black", delta: 0 },
+          { label: "Platinum Silver", delta: 0 }
+        ],
+        conditionOptions: [
+          { label: "Brand New (Sealed)", delta: 0, warranty: "6-Month Warranty" }
+        ],
+        fullSpecs: {
+          "Driver Unit": "30mm precision-engineered carbon fiber composite",
+          "Noise Cancellation": "Auto NC Optimizer with V1 & QN1 processors",
+          "Battery Life": "Up to 30 hours (3-min quick charge = 3 hours playback)",
+          "Included": "Collapsible Hard Case, USB-C Cable, 3.5mm Audio Cable"
+        }
+      },
+      {
+        id: "apple-watch-series-9",
+        name: "Apple Watch Series 9 (45mm)",
+        brand: "Apple",
+        category: "Wearables",
+        condition: "Brand New",
+        warranty: "12-Mo Warranty",
+        price: 585000,
+        stock: "In Stock (4 units)",
+        svg: DEVICE_SVGS.watch,
+        keySpecs: ["45mm Always-On Retina", "S9 SiP • Double Tap", "GPS + 50m Water Res."],
+        summary: "Brighter 2000-nit display, Double Tap gesture control, heart rate & blood oxygen tracking, and fast charging.",
+        storageOptions: [
+          { label: "45mm Midnight Sport Band", delta: 0 },
+          { label: "41mm Starlight Sport Band", delta: -35000 }
+        ],
+        conditionOptions: [
+          { label: "Brand New (Sealed)", delta: 0, warranty: "12-Month Apple Warranty" }
+        ],
+        fullSpecs: {
+          "Case Size": "45mm Aerospace Aluminum",
+          "Chipset": "S9 SiP with 64-bit dual-core processor",
+          "Health Sensors": "ECG, Blood Oxygen, Optical Heart Sensor, Temp Sensing",
+          "Compatibility": "Requires iPhone Xs or later with iOS 17+"
+        }
+      },
+      {
+        id: "anker-prime-powerbank",
+        name: "Anker 737 Power Bank (24,000mAh)",
+        brand: "Anker",
+        category: "Power & Accessories",
+        condition: "Brand New",
+        warranty: "12-Mo Warranty",
+        price: 185000,
+        stock: "In Stock (11 units)",
+        svg: DEVICE_SVGS.power,
+        keySpecs: ["140W Two-Way PD 3.1", "Smart Digital Display", "Charges MacBook & Phone"],
+        summary: "Airline-safe 24,000mAh high-output power bank capable of fast-charging laptops, tablets, and phones simultaneously.",
+        storageOptions: [
+          { label: "24,000mAh / 140W", delta: 0 }
+        ],
+        conditionOptions: [
+          { label: "Brand New (Sealed)", delta: 0, warranty: "12-Month Anker Warranty" }
+        ],
+        fullSpecs: {
+          "Capacity": "24,000mAh (86.4Wh — TSA/Airline Carry-On Approved)",
+          "Output Ports": "2x USB-C (140W Max) + 1x USB-A (18W Max)",
+          "Display": "Real-time OLED wattage, battery temperature & recharge timer",
+          "In The Box": "Anker 737 Power Bank, 140W USB-C to USB-C Cable, Pouch"
+        }
+      }
+    ];
+
+    /* Application State */
+    let cart = [];
+    let currentPdpProduct = VOLTGRID_CATALOG[0];
+    let selectedStorageIndex = 0;
+    let selectedConditionIndex = 0;
+
+    function formatNaira(amount) {
+      return "\u20A6" + amount.toLocaleString("en-NG");
+    }
+
+    function buildWhatsAppUrl(productName, price, condition, extraNote = "") {
+      const msg = `Hello VoltGrid! I want to order:\n• Device: ${productName}\n• Condition: ${condition}\n• Price: ${formatNaira(price)}${extraNote ? "\n• Spec: " + extraNote : ""}\nPlease confirm availability and delivery.`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    /* Render Product Card HTML */
+    function createProductCardHTML(product) {
+      const badgeClass = product.condition === "Brand New" ? "badge-new" : "badge-used";
+      const waLink = buildWhatsAppUrl(product.name, product.price, product.condition, product.keySpecs.join(", "));
+      return `
+        <article class="product-card">
+          <div class="product-media" onclick="openProductDetail('${product.id}')">
+            <span class="badge-condition ${badgeClass}">${product.condition}</span>
+            <span class="badge-warranty">${product.warranty}</span>
+            ${product.svg}
+          </div>
+          <div class="product-body">
+            <div class="product-cat">${product.category} &bull; ${product.brand}</div>
+            <h3 class="product-title" onclick="openProductDetail('${product.id}')">${product.name}</h3>
+            <div class="product-specs-list">
+              ${product.keySpecs.map(spec => `<span class="spec-tag">${spec}</span>`).join("")}
+            </div>
+            <div class="product-meta-row">
+              <div class="product-price">${formatNaira(product.price)}</div>
+              <div class="stock-pill">${product.stock.split("(")[0].trim()}</div>
+            </div>
+            <div class="product-actions">
+              <button class="btn btn-outline btn-sm" onclick="openProductDetail('${product.id}')">View Specs</button>
+              <a class="btn btn-whatsapp btn-sm" href="${waLink}" target="_blank" rel="noopener">Order WhatsApp</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /* Multi-Page Navigation Controller */
+    function navigateTo(pageId) {
+      document.querySelectorAll(".page-view").forEach(section => {
+        section.classList.remove("active");
+      });
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.toggle("active", link.dataset.page === pageId);
+      });
+
+      /* Close mobile drawer if open */
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      mobileDrawer.classList.remove("open");
+      document.getElementById("mobileMenuBtn").setAttribute("aria-expanded", "false");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById("mobileDrawer");
+      const btn = document.getElementById("mobileMenuBtn");
+      const isOpen = drawer.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    function toggleSearchBar() {
+      const overlay = document.getElementById("searchBarOverlay");
+      overlay.classList.toggle("open");
+      if (overlay.classList.contains("open")) {
+        document.getElementById("globalSearchInput").focus();
+      }
+    }
+
+    function handleHeaderSearch(event) {
+      event.preventDefault();
+      const query = document.getElementById("globalSearchInput").value.trim();
+      document.getElementById("shopInlineSearch").value = query;
+      document.getElementById("searchBarOverlay").classList.remove("open");
+      navigateTo("shop");
+      applyShopFilters();
+    }
+
+    /* Shop Page Filtering & Sorting */
+    function filterShopByCategory(category) {
+      navigateTo("shop");
+      const radio = document.querySelector(`input[name="filterCategory"][value="${category}"]`);
+      if (radio) radio.checked = true;
+      applyShopFilters();
+    }
+
+    function filterShopByCondition(condition) {
+      navigateTo("shop");
+      const radio = document.querySelector(`input[name="filterCondition"][value="${condition}"]`);
+      if (radio) radio.checked = true;
+      applyShopFilters();
+    }
+
+    function resetShopFilters() {
+      document.querySelector('input[name="filterCategory"][value="All"]').checked = true;
+      document.querySelector('input[name="filterCondition"][value="All"]').checked = true;
+      document.querySelector('input[name="filterBrand"][value="All"]').checked = true;
+      document.querySelector('input[name="filterPrice"][value="All"]').checked = true;
+      document.getElementById("shopInlineSearch").value = "";
+      document.getElementById("shopSortSelect").value = "featured";
+      applyShopFilters();
+    }
+
+    function applyShopFilters() {
+      const selectedCat = document.querySelector('input[name="filterCategory"]:checked').value;
+      const selectedCond = document.querySelector('input[name="filterCondition"]:checked').value;
+      const selectedBrand = document.querySelector('input[name="filterBrand"]:checked').value;
+      const selectedPrice = document.querySelector('input[name="filterPrice"]:checked').value;
+      const keyword = document.getElementById("shopInlineSearch").value.trim().toLowerCase();
+      const sortBy = document.getElementById("shopSortSelect").value;
+
+      let filtered = VOLTGRID_CATALOG.filter(item => {
+        if (selectedCat !== "All" && item.category !== selectedCat) return false;
+        if (selectedCond !== "All" && item.condition !== selectedCond) return false;
+        if (selectedBrand !== "All" && item.brand !== selectedBrand) return false;
+
+        if (selectedPrice === "under-300k" && item.price >= 300000) return false;
+        if (selectedPrice === "300k-1m" && (item.price < 300000 || item.price > 1000000)) return false;
+        if (selectedPrice === "above-1m" && item.price <= 1000000) return false;
+
+        if (keyword) {
+          const haystack = `${item.name} ${item.brand} ${item.category} ${item.keySpecs.join(" ")}`.toLowerCase();
+          if (!haystack.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      if (sortBy === "price-asc") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortBy === "price-desc") {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+
+      document.getElementById("shopResultCount").textContent = filtered.length;
+      const grid = document.getElementById("shopProductsGrid");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="info-panel" style="grid-column: 1 / -1; text-align:center; padding:3rem 1.5rem;">
+            <h3 style="margin-bottom:0.5rem;">No exact matches found</h3>
+            <p style="color:var(--text-muted); margin-bottom:1rem;">Try clearing one of your filters or message our WhatsApp desk for custom sourcing.</p>
+            <button class="btn btn-primary btn-sm" onclick="resetShopFilters()">Reset Filters</button>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = filtered.map(createProductCardHTML).join("");
+      }
+    }
+
+    /* Product Details Page (product.html) Population */
+    function openProductDetail(productId) {
+      const product = VOLTGRID_CATALOG.find(p => p.id === productId) || VOLTGRID_CATALOG[0];
+      currentPdpProduct = product;
+      selectedStorageIndex = 0;
+      selectedConditionIndex = 0;
+
+      document.getElementById("pdpBreadcrumbName").textContent = product.name;
+      document.getElementById("pdpBannerTitle").textContent = `${product.name} — Full Specs & Pricing`;
+      document.getElementById("pdpMainVisual").innerHTML = product.svg;
+      document.getElementById("pdpCategoryBadge").textContent = `${product.category} • ${product.brand}`;
+      document.getElementById("pdpTitle").textContent = product.name;
+      document.getElementById("pdpSummary").textContent = product.summary;
+      document.getElementById("pdpStockStatus").textContent = product.stock;
+
+      /* Render Storage Pills */
+      const storageWrap = document.getElementById("pdpStorageOptions");
+      storageWrap.innerHTML = product.storageOptions.map((opt, idx) => `
+        <button class="variant-pill ${idx === 0 ? "active" : ""}" onclick="selectPdpStorage(${idx})">
+          ${opt.label}
+        </button>
+      `).join("");
+
+      /* Render Condition Pills */
+      const condWrap = document.getElementById("pdpConditionOptions");
+      condWrap.innerHTML = product.conditionOptions.map((opt, idx) => `
+        <button class="variant-pill ${idx === 0 ? "active" : ""}" onclick="selectPdpCondition(${idx})">
+          ${opt.label}
+        </button>
+      `).join("");
+
+      /* Render Spec Table */
+      const specTable = document.getElementById("pdpSpecTable");
+      specTable.innerHTML = Object.entries(product.fullSpecs).map(([key, val]) => `
+        <tr>
+          <th>${key}</th>
+          <td>${val}</td>
+        </tr>
+      `).join("");
+
+      updatePdpDynamicPricing();
+      navigateTo("product");
+    }
+
+    function selectPdpStorage(index) {
+      selectedStorageIndex = index;
+      document.querySelectorAll("#pdpStorageOptions .variant-pill").forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
+      });
+      updatePdpDynamicPricing();
+    }
+
+    function selectPdpCondition(index) {
+      selectedConditionIndex = index;
+      document.querySelectorAll("#pdpConditionOptions .variant-pill").forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
+      });
+      updatePdpDynamicPricing();
+    }
+
+    function updatePdpDynamicPricing() {
+      const storageOpt = currentPdpProduct.storageOptions[selectedStorageIndex];
+      const condOpt = currentPdpProduct.conditionOptions[selectedConditionIndex];
+      const totalPrice = Math.max(50000, currentPdpProduct.price + storageOpt.delta + condOpt.delta);
+
+      document.getElementById("pdpDynamicPrice").textContent = formatNaira(totalPrice);
+      document.getElementById("pdpWarrantyNote").textContent = condOpt.warranty;
+
+      const condPill = document.getElementById("pdpConditionPill");
+      const isNew = condOpt.label.toLowerCase().includes("brand new");
+      condPill.textContent = isNew ? "Brand New" : "Certified Pre-Owned";
+      condPill.className = `badge-condition ${isNew ? "badge-new" : "badge-used"}`;
+      condPill.style.position = "static";
+
+      document.getElementById("pdpWhatsappBtn").href = buildWhatsAppUrl(
+        `${currentPdpProduct.name} (${storageOpt.label})`,
+        totalPrice,
+        condOpt.label,
+        condOpt.warranty
+      );
+    }
+
+    function setPdpAngle(label, btnEl) {
+      document.querySelectorAll(".pdp-thumb").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      document.getElementById("pdpAngleCaption").textContent =
+        `Viewing: ${label} (Live device video & serial verification available on WhatsApp)`;
+    }
+
+    /* Cart Management */
+    function addCurrentPdpToCart() {
+      const storageOpt = currentPdpProduct.storageOptions[selectedStorageIndex];
+      const condOpt = currentPdpProduct.conditionOptions[selectedConditionIndex];
+      const finalPrice = Math.max(50000, currentPdpProduct.price + storageOpt.delta + condOpt.delta);
+
+      cart.push({
+        title: `${currentPdpProduct.name} (${storageOpt.label})`,
+        condition: condOpt.label,
+        price: finalPrice
+      });
+      updateCartUI();
+      showToast(`Added ${currentPdpProduct.name} to your cart`);
+    }
+
+    function addAccessoryBundle() {
+      cart.push({
+        title: "Anker 45W GaN Charger + Screen Guard Kit",
+        condition: "Brand New",
+        price: 42000
+      });
+      updateCartUI();
+      showToast("Added Anker 45W Charger + Guard Bundle to cart");
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById("headerCartCount").textContent = cart.length;
+      const container = document.getElementById("cartItemsContainer");
+      const totalEl = document.getElementById("cartTotalDisplay");
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:2.5rem 0;">Your VoltGrid cart is empty. Browse verified gadgets to get started.</p>`;
+        totalEl.textContent = formatNaira(0);
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = cart.map((item, idx) => {
+        total += item.price;
+        return `
+          <div class="cart-item-row">
+            <div>
+              <div style="font-weight:700; font-size:0.92rem;">${item.title}</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">${item.condition} &bull; ${formatNaira(item.price)}</div>
+            </div>
+            <button onclick="removeCartItem(${idx})" style="background:none; border:none; color:#EF4444; font-size:0.82rem; font-weight:600; cursor:pointer;">Remove</button>
+          </div>
+        `;
+      }).join("");
+
+      totalEl.textContent = formatNaira(total);
+    }
+
+    function toggleCartDrawer(open) {
+      document.getElementById("cartDrawerBackdrop").classList.toggle("open", open);
+    }
+
+    function checkoutViaWhatsApp() {
+      if (cart.length === 0) {
+        showToast("Add at least one gadget to your cart first.");
+        return;
+      }
+      const lines = cart.map((item, i) => `${i + 1}. ${item.title} [${item.condition}] - ${formatNaira(item.price)}`).join("\n");
+      const sum = cart.reduce((acc, item) => acc + item.price, 0);
+      const message = `Hello VoltGrid! I would like to place this order:\n\n${lines}\n\nTotal: ${formatNaira(sum)}\nPlease confirm dispatch details.`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById("contactName").value.trim();
+      const topic = document.getElementById("contactTopic").value;
+      event.target.reset();
+      showToast(`Thanks ${name}! Your "${topic}" request has been logged.`);
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const banner = document.getElementById("toastBanner");
+      document.getElementById("toastMessage").textContent = message;
+      banner.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.remove("show"), 3200);
+    }
+
+    /* Initial Page Render */
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("heroSpotlightSvg").innerHTML = DEVICE_SVGS.phonePro;
+      document.getElementById("homeFeaturedGrid").innerHTML = VOLTGRID_CATALOG.slice(0, 6).map(createProductCardHTML).join("");
+      applyShopFilters();
+      openProductDetail("iphone-15-pro-max");
+      navigateTo("home");
+    });
+  </script>
+</body>
+</html>
